@@ -50,7 +50,7 @@ The library from `native/build.sh` needs the glibc of the machine that built it,
 ## Updating Cesium Native or its dependencies
 
 1. Change `CESIUM_VERSION`, or `VCPKG_COMMIT` for newer dependency ports, in `native/build.sh`.
-2. Build on every platform. A new vcpkg snapshot can change which optional features a port builds by default. When that happens, ask for the feature in `build.sh` next to the other changes it makes to Cesium Native's CMake files. libjpeg-turbo's `turbojpeg` feature is the current example.
+2. Build on every platform. A new vcpkg snapshot can change which optional features a port builds by default. When that happens, ask for the feature in `build.sh` next to the other changes it makes to Cesium Native's CMake files. libjpeg-turbo's `turbojpeg` feature is the current example. `build.sh` runs on macOS too, so write those edits for both GNU and BSD `sed`: give `-i` a backup suffix (`sed -i.bak`) and delete the backup, and prefer basic regular expressions.
 3. Check that the library really contains the new versions. For example, on Linux:
 
    ```
